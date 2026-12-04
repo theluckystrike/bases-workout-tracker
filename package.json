@@ -1,6 +1,6 @@
 {
 	"name": "bases-workout-tracker",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"private": true,
 	"description": "Strength and endurance workout log over Bases files with 1RM and volume formulas, personal record detection, and Pro training-cycle CSV export.",
 	"main": "main.js",
