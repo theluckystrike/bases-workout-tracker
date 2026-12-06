@@ -146,6 +146,12 @@ export default class BasesWorkoutTrackerPlugin extends Plugin {
 		const files = this.app.vault.getMarkdownFiles();
 		const notes: WorkoutSourceNote[] = [];
 		for (const file of files) {
+			let body: string;
+			try {
+				body = await this.app.vault.cachedRead(file);
+			} catch {
+				continue;
+			}
 			const cache = this.app.metadataCache.getFileCache(file);
 			const fm = (cache?.frontmatter ?? {}) as Record<string, unknown>;
 			const fmTags = Array.isArray(fm.tags)
@@ -154,7 +160,6 @@ export default class BasesWorkoutTrackerPlugin extends Plugin {
 					? [fm.tags.replace(/^#/, '')]
 					: [];
 			const inlineTags = (cache?.tags ?? []).map((t) => t.tag.replace(/^#/, ''));
-			const body = await this.app.vault.cachedRead(file);
 			const folder = file.path.includes('/')
 				? file.path.slice(0, file.path.lastIndexOf('/'))
 				: '';
@@ -207,8 +212,16 @@ export default class BasesWorkoutTrackerPlugin extends Plugin {
 
 	async copyCurrentWorkoutMarkdown(): Promise<void> {
 		const report = await this.evaluateCurrentVault();
-		await navigator.clipboard.writeText(report.summaryMarkdown);
-		new Notice(`Copied workout summary for ${report.sessionCount} sessions.`);
+		if (!navigator.clipboard?.writeText) {
+			new Notice('Clipboard access is unavailable in this environment.');
+			return;
+		}
+		try {
+			await navigator.clipboard.writeText(report.summaryMarkdown);
+			new Notice(`Copied workout summary for ${report.sessionCount} sessions.`);
+		} catch {
+			new Notice('Could not copy workout summary to clipboard.');
+		}
 	}
 
 	async exportTrainingCycleToVault(): Promise<void> {

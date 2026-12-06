@@ -8,9 +8,9 @@ export const UPGRADE_COMMAND_ID = 'upgrade-to-pro';
 export const UPGRADE_COMMAND_NAME = `Upgrade to ${PRO_LABEL}`;
 
 export const ONE_TIME_SPONSOR_URL =
-	'https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565';
+	'https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time';
 export const MONTHLY_SPONSOR_URL =
-	'https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564';
+	'https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring';
 
 export const SPONSORS: SponsorsConfig = {
 	clientId: 'Ov23lic5UPGPZqhBlBGg',
@@ -24,7 +24,7 @@ export const SPONSORS: SponsorsConfig = {
 export const PRO_UI = {
 	proSummary:
 		'Pro raises tracking to 2,000 workout sessions and 250 exercises, and exports training-cycle Markdown reviews and RFC-4180 tonnage CSV files into your vault.',
-	priceText: '$29 once or $9 a month',
+	priceText: '$29 once or $9 a month (cancel anytime)',
 };
 
 export const WORKOUT_SCALE_PRO_LEAD = `Tracking more than 30 workout sessions or 15 exercises requires ${PRO_LABEL}.`;

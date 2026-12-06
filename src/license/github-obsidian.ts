@@ -236,7 +236,7 @@ export function fillGetProSetting(setting: Setting, pro: SponsorsManager, ui: Sp
 	);
 	setting.addButton((b) =>
 		b
-			.setButtonText('Sponsor $9/mo')
+			.setButtonText('Sponsor $9/mo (cancel anytime)')
 			.onClick(() => openUrl(monthlySponsorUrl(pro.config, COPY_TAG))),
 	);
 	setting.addButton((b) =>
