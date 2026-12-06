@@ -5,6 +5,7 @@ import {
 	computeEstimated1RM,
 	computePaceMinPerKm,
 	computeSetVolume,
+	formatPaceMinPerKm,
 	FREE_MAX_EXERCISES,
 	FREE_MAX_WORKOUTS,
 	generateWorkoutTemplate,
@@ -82,6 +83,9 @@ describe('1RM, volume, unit conversion, and pace helpers', () => {
 		expect(computeSetVolume(0, 5, 100)).toBe(0);
 		expect(computePaceMinPerKm(45, 10)).toBe(4.5);
 		expect(computePaceMinPerKm(30, 0)).toBeNull();
+		expect(formatPaceMinPerKm(4.5)).toBe('4:30 min/km');
+		expect(formatPaceMinPerKm(4.999)).toBe('5:00 min/km');
+		expect(formatPaceMinPerKm(null)).toBeNull();
 	});
 });
 
@@ -99,6 +103,18 @@ describe('parseWorkoutSets', () => {
 		expect(sets[1]?.exercise).toBe('Squat');
 		expect(sets[1]?.unit).toBe('lb');
 		expect(sets[1]?.weightKg).toBeCloseTo(99.79, 1);
+	});
+
+	it('parses completed checklist sets, skips unchecked tasks, and normalizes exercise spacing', () => {
+		const sets = parseWorkoutSets(`
+- [x] Bench   Press: 4x8 @ 80kgs (RPE: 8)
+- [ ] Overhead Press: 3x8 @ 50kg
+* [X] Barbell Row 3x10 @ 70 kg
+`);
+		expect(sets.length).toBe(2);
+		expect(sets[0]?.exercise).toBe('Bench Press');
+		expect(sets[0]?.rpe).toBe(8);
+		expect(sets[1]?.exercise).toBe('Barbell Row');
 	});
 
 	it('respects default unit when omitted on a set line', () => {

@@ -136,6 +136,16 @@ export function computePaceMinPerKm(durationMin: number, distanceKm: number): nu
 	return round2(durationMin / distanceKm);
 }
 
+export function formatPaceMinPerKm(paceMinPerKm: number | null): string | null {
+	if (paceMinPerKm === null || !Number.isFinite(paceMinPerKm) || paceMinPerKm <= 0) {
+		return null;
+	}
+	const totalSeconds = Math.round(paceMinPerKm * 60);
+	const mins = Math.floor(totalSeconds / 60);
+	const secs = totalSeconds % 60;
+	return `${mins}:${String(secs).padStart(2, '0')} min/km`;
+}
+
 export function parseBaseWorkoutConfig(yaml: string | undefined): BaseWorkoutConfig {
 	const cfg: BaseWorkoutConfig = {
 		viewName: 'Workout Tracker Board',
@@ -172,13 +182,15 @@ export function parseWorkoutSets(
 	const results: WorkoutSetEntry[] = [];
 	const lines = body.split(/\r?\n/);
 
+	const uncheckedTaskRegex = /^\s*[-*]\s+\[\s\]\s+/;
 	const setRegex =
-		/^\s*[-*]\s+([^:@|]+?)(?::|\s+)\s*(\d+)\s*[xX×]\s*(\d+)\s*(?:@|at)\s*(\d+(?:\.\d+)?)\s*(kg|lb|lbs)?(?:\s*\(?RPE\s*(\d+(?:\.\d+)?)\)?)?/i;
+		/^\s*[-*]\s+(?:\[[xX]\]\s+)?([^:@|]+?)(?::|\s+)\s*(\d+)\s*[xX×]\s*(\d+)\s*(?:@|at)\s*(\d+(?:\.\d+)?)\s*(kgs?|lbs?)?(?:\s*\(?RPE:?\s*(\d+(?:\.\d+)?)\)?)?/i;
 
 	for (const line of lines) {
+		if (uncheckedTaskRegex.test(line)) continue;
 		const m = line.match(setRegex);
 		if (!m) continue;
-		const exercise = (m[1] ?? '').trim();
+		const exercise = (m[1] ?? '').trim().replace(/\s+/g, ' ');
 		const sets = Number(m[2] ?? 0);
 		const reps = Number(m[3] ?? 0);
 		const weight = Number(m[4] ?? 0);

@@ -1,5 +1,6 @@
 import { Modal, type App } from 'obsidian';
 import {
+	formatPaceMinPerKm,
 	FREE_MAX_EXERCISES,
 	FREE_MAX_WORKOUTS,
 	type WorkoutReport,
@@ -70,8 +71,9 @@ export function renderWorkoutBoard(container: HTMLElement, report: WorkoutReport
 		if (session.distanceKm > 0) {
 			metaParts.push(`Distance: ${session.distanceKm} km`);
 		}
-		if (session.paceMinPerKm !== null) {
-			metaParts.push(`Pace: ${session.paceMinPerKm} min/km`);
+		const formattedPace = formatPaceMinPerKm(session.paceMinPerKm);
+		if (formattedPace !== null) {
+			metaParts.push(`Pace: ${formattedPace}`);
 		}
 		card.createDiv({ cls: 'bwt-card-meta', text: metaParts.join(' | ') });
 	}
